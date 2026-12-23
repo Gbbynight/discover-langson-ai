@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nui: #1f5f4a;      /* xanh núi */
+  --color-nui-dam: #143f31;
+  --color-hoi: #b5532a;      /* màu quả hồi */
+  --color-nen: #f7f4ee;
+  --color-muc: #1d2a24;
+  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body { background: var(--color-nen); color: var(--color-muc); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

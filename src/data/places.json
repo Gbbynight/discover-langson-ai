@@ -1,0 +1,137 @@
+{
+  "_ghiChu": "Dữ liệu khởi đầu. Mỗi mục có verified=false: nhóm cần đối chiếu với nguồn chính thức (Sở Văn hóa, Thể thao và Du lịch Lạng Sơn, sách địa chí, báo chính thống), sửa nội dung nếu cần, ghi nguồn vào 'sources' rồi mới đổi verified=true.",
+  "places": [
+    {
+      "id": "dong-tam-thanh",
+      "name": "Động Tam Thanh",
+      "category": "danh-thang",
+      "aliases": ["tam thanh", "chùa tam thanh"],
+      "tags": ["hang động", "chùa", "núi đá vôi", "thành phố Lạng Sơn"],
+      "summary": "Hang động tự nhiên trong núi đá vôi ở trung tâm Lạng Sơn, bên trong có chùa Tam Thanh.",
+      "details": "Động Tam Thanh là hang động trong núi đá vôi, nổi tiếng với cảnh quan thạch nhũ. Trong động có chùa Tam Thanh. Đây là một trong những điểm tham quan quen thuộc khi đến Lạng Sơn.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "dong-nhi-thanh",
+      "name": "Động Nhị Thanh",
+      "category": "danh-thang",
+      "aliases": ["nhị thanh", "suối ngọc tuyền"],
+      "tags": ["hang động", "suối", "Ngô Thì Sĩ", "thành phố Lạng Sơn"],
+      "summary": "Hang động có suối chảy qua, gắn với tên tuổi Ngô Thì Sĩ, người từng làm quan trấn thủ Lạng Sơn.",
+      "details": "Động Nhị Thanh có dòng suối Ngọc Tuyền chảy qua lòng động. Động gắn với Ngô Thì Sĩ, nhà văn hóa thế kỷ XVIII từng giữ chức trấn thủ (đốc trấn) Lạng Sơn.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "nang-to-thi",
+      "name": "Núi Vọng Phu – Nàng Tô Thị",
+      "category": "truyen-thuyet",
+      "aliases": ["tô thị", "vọng phu", "nàng tô thị"],
+      "tags": ["truyền thuyết", "núi đá", "chờ chồng"],
+      "summary": "Khối đá hình người mẹ bế con trông về phương xa, gắn với truyền thuyết nàng Tô Thị chờ chồng.",
+      "details": "Theo truyền thuyết, nàng Tô Thị bế con đứng chờ chồng đi chinh chiến lâu ngày không về, lâu dần hóa thành đá. Khối đá từng bị đổ và đã được phục dựng.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "thanh-nha-mac",
+      "name": "Thành nhà Mạc",
+      "category": "di-tich",
+      "aliases": ["thành mạc"],
+      "tags": ["di tích", "thành cổ", "nhà Mạc", "lịch sử"],
+      "summary": "Di tích thành cổ xây trên núi đá, gắn với thời nhà Mạc (thế kỷ XVI).",
+      "details": "Thành nhà Mạc là di tích kiến trúc quân sự cổ, tận dụng địa thế núi đá. Di tích gắn với giai đoạn nhà Mạc rút lên vùng biên viễn phía Bắc.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "ai-chi-lang",
+      "name": "Ải Chi Lăng",
+      "category": "di-tich",
+      "aliases": ["chi lăng", "chi lăng xương giang", "liễu thăng", "gò mã yên"],
+      "tags": ["di tích lịch sử", "chiến thắng", "năm 1427", "Lê Lợi"],
+      "summary": "Cửa ải hiểm yếu, nơi nghĩa quân Lam Sơn đánh tan viện binh nhà Minh năm 1427.",
+      "details": "Ải Chi Lăng là thung lũng hẹp giữa núi, địa thế hiểm trở. Năm 1427, nghĩa quân Lam Sơn phục kích viện binh nhà Minh tại đây; tướng giặc Liễu Thăng bị chém ở gò Mã Yên. Chiến thắng Chi Lăng – Xương Giang góp phần kết thúc cuộc kháng chiến chống Minh.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "nui-mau-son",
+      "name": "Núi Mẫu Sơn",
+      "category": "danh-thang",
+      "aliases": ["mẫu sơn"],
+      "tags": ["núi cao", "khí hậu mát", "băng giá", "nghỉ dưỡng"],
+      "summary": "Vùng núi cao trên 1.500 m, khí hậu mát quanh năm, mùa đông có thể xuất hiện băng giá.",
+      "details": "Mẫu Sơn là khu núi cao, mây mù và mát mẻ quanh năm. Vào những đợt rét đậm, rét hại có thể có băng giá, thu hút nhiều du khách. Khi lên núi mùa đông cần mặc đủ ấm và chú ý đường đèo.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "den-ky-cung",
+      "name": "Đền Kỳ Cùng",
+      "category": "le-hoi",
+      "aliases": ["kỳ cùng", "lễ hội kỳ cùng tả phủ", "tả phủ"],
+      "tags": ["đền", "lễ hội", "sông Kỳ Cùng", "đầu xuân"],
+      "summary": "Ngôi đền bên sông Kỳ Cùng, gắn với lễ hội Kỳ Cùng – Tả Phủ đầu năm.",
+      "details": "Đền Kỳ Cùng nằm bên bờ sông Kỳ Cùng. Lễ hội Kỳ Cùng – Tả Phủ là một trong những lễ hội lớn của Lạng Sơn vào dịp đầu năm.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "cho-ky-lua",
+      "name": "Chợ Kỳ Lừa",
+      "category": "van-hoa",
+      "aliases": ["kỳ lừa"],
+      "tags": ["chợ", "mua sắm", "đặc sản", "lâu đời"],
+      "summary": "Chợ truyền thống lâu đời của Lạng Sơn, nơi mua bán hàng hóa và đặc sản địa phương.",
+      "details": "Chợ Kỳ Lừa là chợ lâu đời, quen thuộc với người dân và du khách. Đây là nơi tìm mua nhiều loại hàng hóa và đặc sản Lạng Sơn.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "vit-quay-mac-mat",
+      "name": "Vịt quay lá mắc mật",
+      "category": "am-thuc",
+      "aliases": ["vịt quay", "lá mắc mật"],
+      "tags": ["ẩm thực", "đặc sản", "món ăn"],
+      "summary": "Món vịt quay tẩm ướp, nhồi lá mắc mật, đặc sản nổi tiếng của Lạng Sơn.",
+      "details": "Vịt được ướp gia vị, nhồi lá mắc mật vào bụng rồi quay đến khi da vàng giòn. Lá mắc mật tạo mùi thơm đặc trưng của món ăn.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "khau-nhuc",
+      "name": "Khâu nhục",
+      "category": "am-thuc",
+      "aliases": ["khau nhục"],
+      "tags": ["ẩm thực", "món cỗ", "người Tày", "người Nùng"],
+      "summary": "Món thịt lợn hấp cách thủy nhiều giờ, thường có trong mâm cỗ của người Tày, Nùng.",
+      "details": "Khâu nhục làm từ thịt ba chỉ, chế biến qua nhiều công đoạn rồi hấp cách thủy lâu cho mềm, thường xếp cùng khoai môn. Món ăn hay xuất hiện trong dịp lễ, Tết, cỗ cưới.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "pho-chua",
+      "name": "Phở chua",
+      "category": "am-thuc",
+      "aliases": ["phở chua lạng sơn"],
+      "tags": ["ẩm thực", "món ăn", "mùa hè"],
+      "summary": "Món phở trộn nước sốt chua ngọt, ăn kèm nhiều nguyên liệu, hợp ngày nóng.",
+      "details": "Phở chua là bánh phở trộn với nước sốt chua ngọt, ăn kèm thịt, gan, lạc rang, khoai môn chiên và rau thơm.",
+      "sources": [],
+      "verified": false
+    },
+    {
+      "id": "hoa-hoi",
+      "name": "Hoa hồi Lạng Sơn",
+      "category": "dac-san",
+      "aliases": ["hồi", "quả hồi", "tinh dầu hồi"],
+      "tags": ["đặc sản", "nông sản", "gia vị"],
+      "summary": "Quả hồi là nông sản và gia vị nổi tiếng của Lạng Sơn.",
+      "details": "Cây hồi được trồng nhiều ở Lạng Sơn. Quả hồi phơi khô dùng làm gia vị và để chưng cất tinh dầu.",
+      "sources": [],
+      "verified": false
+    }
+  ]
+}
