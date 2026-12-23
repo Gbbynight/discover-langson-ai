@@ -39,6 +39,12 @@ describe("handleChat", () => {
     const r = await handleChat({ message: "Mẫu Sơn" }, { apiKey: "k", model: "m", fetchFn: f });
     expect(r).toMatchObject({ ok: false, code: "AI_ERROR" });
   });
+
+  it("mô hình AI bị ngừng (404): chỉ rõ cần đổi AI_MODEL", async () => {
+    const f = vi.fn(async () => new Response("not found", { status: 404 })) as unknown as typeof fetch;
+    const r = await handleChat({ message: "Mẫu Sơn" }, { apiKey: "k", model: "m", fetchFn: f });
+    expect(r).toMatchObject({ ok: false, code: "AI_MODEL_NOT_FOUND" });
+  });
 });
 
 describe("buildSystemPrompt", () => {

@@ -43,11 +43,15 @@ export async function handleChat(body: unknown, deps: ChatDeps): Promise<ChatRes
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents: [{ role: "user", parts: [{ text: parsed.data.message }] }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 400 },
+          // Phần "suy nghĩ" của mô hình cũng tính vào giới hạn này, đặt quá thấp thì câu trả lời bị cụt.
+          generationConfig: { maxOutputTokens: 2048 },
         }),
         signal: controller.signal,
       },
     );
+    if (res.status === 404) {
+      return { ok: false, status: 502, code: "AI_MODEL_NOT_FOUND", message: "Mô hình AI đang cấu hình không còn dùng được. Quản trị viên cần đổi biến AI_MODEL trên máy chủ." };
+    }
     if (!res.ok) {
       return { ok: false, status: 502, code: "AI_ERROR", message: `Dịch vụ AI báo lỗi (${res.status}). Vui lòng thử lại sau.` };
     }

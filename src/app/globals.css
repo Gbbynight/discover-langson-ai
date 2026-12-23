@@ -1,16 +1,68 @@
 @import "tailwindcss";
 
+/* Bộ nhận diện Discover Lạng Sơn AI */
 @theme {
-  --color-nui: #1f5f4a;      /* xanh núi */
-  --color-nui-dam: #143f31;
-  --color-hoi: #b5532a;      /* màu quả hồi */
-  --color-nen: #f7f4ee;
-  --color-muc: #1d2a24;
-  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-rung: #173c35;      /* xanh rừng */
+  --color-rung-dam: #0f2a25;
+  --color-vang: #ddb36b;      /* vàng di sản */
+  --color-do: #af4439;        /* đỏ lễ hội */
+  --color-do-dam: #8f342b;
+  --color-kem: #f5efe3;       /* kem ngà */
+  --color-kem-dam: #e8dec9;
+  --color-muc: #1c2a26;
+  --font-sans: var(--font-be-vietnam), system-ui, "Segoe UI", sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --breakpoint-xl: 78rem;
 }
 
-body { background: var(--color-nen); color: var(--color-muc); }
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { background: var(--color-kem); color: var(--color-muc); }
+  h1, h2, h3 { font-family: var(--font-serif); text-wrap: balance; line-height: 1.2; }
+  p { text-wrap: pretty; }
+  button, select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-do); outline-offset: 3px; }
+  .tren-nen-xanh :focus-visible { outline-color: var(--color-vang); }
+}
+
+@layer components {
+  .khung { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 48rem) { .khung { padding-inline: 2.5rem; } }
+
+  .tieu-de { font-size: clamp(1.85rem, 1.35rem + 2.1vw, 3rem); font-weight: 600; }
+
+  .nut { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .5rem; padding: .7rem 1.4rem; font-weight: 600; border-radius: 3px; transition: background-color .2s, color .2s; }
+  .nut-do { background: var(--color-do); color: #fff; }
+  .nut-do:hover { background: var(--color-do-dam); }
+  .nut-vang { background: var(--color-vang); color: var(--color-rung-dam); }
+  .nut-vang:hover { background: #e9c98f; }
+  .nut-vien { border: 1px solid currentColor; }
+  .nut-vien:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+  .lien-ket { font-weight: 600; color: var(--color-do); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+  .lien-ket:hover { text-decoration-thickness: 2px; }
+
+  .o-nhap { min-height: 3rem; width: 100%; border: 1px solid rgb(28 42 38 / .35); border-radius: 3px; background: #fff; padding: .6rem .85rem; }
+}
+
+/* Chuyển động: chỉ dùng CSS, tắt hoàn toàn khi người dùng chọn giảm chuyển động */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-anh { animation: hero-troi 24s ease-out both; }
+  .anh-phong { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .group:hover .anh-phong { transform: scale(1.04); }
+  @supports (animation-timeline: view()) {
+    .hien-dan { animation: hien-dan linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@keyframes hero-troi { from { transform: scale(1.07); } to { transform: scale(1); } }
+@keyframes hien-dan { from { transform: translateY(28px); } to { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* Bản đồ */
+.leaflet-container { font: inherit !important; background: var(--color-kem-dam) !important; }
+.leaflet-marker-icon.ghim { display: grid; place-items: center; color: var(--color-vang); background: var(--color-rung); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 2px 6px rgb(0 0 0 / .35); }
+.leaflet-marker-icon.ghim[data-chon="true"] { background: var(--color-do); color: #fff; }
