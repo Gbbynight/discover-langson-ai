@@ -27,7 +27,7 @@ export function tokenize(text: string): string[] {
  * - Trùng nguyên cụm tên/bí danh: +10
  * - Mỗi từ trùng trong tên/bí danh: +3, trong thẻ: +2, trong mô tả: +1
  */
-export function searchPlaces(question: string, places: Place[], limit = 3): { place: Place; score: number }[] {
+export function searchPlaces<T extends Place>(question: string, places: T[], limit = 3): { place: T; score: number }[] {
   const q = normalize(question);
   const words = tokenize(question);
   if (words.length === 0) return [];

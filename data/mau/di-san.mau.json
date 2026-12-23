@@ -1,0 +1,53 @@
+{
+  "loai": "di-san",
+  "muc": [
+    {
+      "id": "vi-du-ai-chi-lang",
+      "name": "Ải Chi Lăng",
+      "category": "di-tich",
+      "aliases": [
+        "chi lăng",
+        "chi lăng xương giang",
+        "liễu thăng",
+        "gò mã yên"
+      ],
+      "tags": [
+        "di tích lịch sử",
+        "chiến thắng",
+        "năm 1427",
+        "Lê Lợi"
+      ],
+      "summary": "Cửa ải hiểm yếu, nơi nghĩa quân Lam Sơn đánh tan viện binh nhà Minh năm 1427.",
+      "details": "Ải Chi Lăng là thung lũng hẹp giữa núi, địa thế hiểm trở. Năm 1427, nghĩa quân Lam Sơn phục kích viện binh nhà Minh tại đây; tướng giặc Liễu Thăng bị chém ở gò Mã Yên. Chiến thắng Chi Lăng – Xương Giang góp phần kết thúc cuộc kháng chiến chống Minh.",
+      "sources": [
+        {
+          "type": "sach",
+          "title": "(tên sách hoặc bài viết)",
+          "author": "(tác giả)",
+          "publisher": "(nhà xuất bản hoặc cơ quan)",
+          "year": 2000,
+          "page": "(số trang)",
+          "url": "https://example.org/duong-dan",
+          "accessedAt": "2026-12-23",
+          "supports": "(nguồn này chứng minh thông tin nào)"
+        }
+      ],
+      "status": "chua-kiem-chung",
+      "preparedBy": [
+        "(tên nhóm)",
+        "ChatGPT hỗ trợ"
+      ],
+      "notes": "Nội dung lấy từ mục mẫu, chưa kiểm chứng. Nguồn ở trên là chỗ trống cần thay."
+    },
+    {
+      "id": "vi-du-ban-nhap",
+      "name": "(tên mục mới)",
+      "category": "le-hoi",
+      "status": "nhap",
+      "preparedBy": [
+        "(tên nhóm)"
+      ],
+      "notes": "Bản nháp chỉ cần năm trường này."
+    }
+  ]
+}

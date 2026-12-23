@@ -1,36 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
+import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import "./globals.css";
 
+const playfair = Playfair_Display({ subsets: ["latin", "vietnamese"], variable: "--font-playfair", display: "swap" });
+const beVietnam = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "600"], variable: "--font-be-vietnam", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "Discover Lang Son AI – Khám phá Xứ Lạng",
-  description: "Trợ lý AI giới thiệu danh thắng, lịch sử, lễ hội và ẩm thực Lạng Sơn.",
+  title: { default: "Discover Lạng Sơn AI – Bảo tàng số mở về Xứ Lạng", template: "%s – Discover Lạng Sơn AI" },
+  description: "Bảo tàng số mở về văn hóa, lịch sử, thiên nhiên, ẩm thực và di sản Lạng Sơn, có trợ lý AI trả lời kèm tư liệu đã dùng.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
-
-const NAV = [
-  { href: "/", label: "Trang chủ" },
-  { href: "/kham-pha", label: "Khám phá" },
-  { href: "/tro-ly", label: "Hỏi trợ lý AI" },
-];
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#173C35" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi">
-      <body className="min-h-dvh font-sans">
-        <header className="bg-nui text-white">
-          <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
-            <Link href="/" className="mr-auto text-lg font-bold">Khám phá Xứ Lạng</Link>
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="rounded-lg px-2 py-1 hover:bg-nui-dam">{n.label}</Link>
-            ))}
-          </nav>
-        </header>
-        <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
-        <footer className="mx-auto max-w-5xl px-4 pb-8 text-sm text-muc/70">
-          Sản phẩm dự thi Zenius National Championship 2026–2027 – Bảng A. Nội dung do nhóm học sinh biên soạn và kiểm chứng; câu trả lời của AI có thể sai, hãy đối chiếu nguồn.
-        </footer>
+    <html lang="vi" className={`${playfair.variable} ${beVietnam.variable}`} data-scroll-behavior="smooth">
+      <body className="flex min-h-dvh flex-col font-sans">
+        <a href="#noi-dung" className="sr-only z-[60] bg-vang px-4 py-3 text-rung-dam focus:not-sr-only focus:fixed focus:left-2 focus:top-2">Đến nội dung chính</a>
+        <SiteHeader />
+        <main id="noi-dung" tabIndex={-1} className="flex-1 outline-none">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

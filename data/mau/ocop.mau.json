@@ -1,0 +1,43 @@
+{
+  "loai": "ocop",
+  "muc": [
+    {
+      "id": "vi-du-san-pham",
+      "name": "(tên sản phẩm đúng theo quyết định)",
+      "stars": 3,
+      "sector": "thuc-pham",
+      "locality": {
+        "commune": "(tên xã hoặc phường)",
+        "formerDistrict": "(huyện cũ, nếu cần)"
+      },
+      "producer": {
+        "name": "(tên chủ thể)",
+        "type": "hop-tac-xa"
+      },
+      "certificate": {
+        "decision": "(số quyết định)",
+        "issuedBy": "(cơ quan ban hành)",
+        "issuedAt": "2026-01-01",
+        "expiresAt": "2029-01-01"
+      },
+      "aliases": [],
+      "tags": [],
+      "summary": "(tóm tắt sản phẩm trong một đến hai câu)",
+      "details": "(mô tả sản phẩm, chỉ ghi điều có trong nguồn, không quảng cáo)",
+      "sources": [
+        {
+          "type": "co-quan-nha-nuoc",
+          "title": "(tên quyết định công nhận)",
+          "publisher": "(cơ quan ban hành)",
+          "year": 2026,
+          "url": "https://example.org/quyet-dinh"
+        }
+      ],
+      "status": "chua-kiem-chung",
+      "preparedBy": [
+        "(tên nhóm)",
+        "ChatGPT hỗ trợ"
+      ]
+    }
+  ]
+}

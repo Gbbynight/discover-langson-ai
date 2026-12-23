@@ -1,0 +1,11 @@
+{
+  "_ghiChu": "Tọa độ lấy từ nguồn công khai, ghi rõ ở 'source' và 'sourceUrl'. Chưa có nguồn thì không thêm, trang bản đồ sẽ báo là đang chờ.",
+  "locations": [
+    { "placeId": "den-ky-cung", "lat": 21.8514582, "lng": 106.7581763, "source": "OpenStreetMap, điểm ghi tên Ky Cung Temple", "sourceUrl": "https://www.openstreetmap.org/node/7104473485" },
+    { "placeId": "dong-nhi-thanh", "lat": 21.85187, "lng": 106.75115, "source": "vị trí chụp ảnh trên Wikimedia Commons", "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%E1%BA%A1ng_S%C6%A1n_-_caves_at_%C4%90%E1%BB%99ng_Nh%E1%BB%8B_Thanh_Feb_2024_01.jpg" },
+    { "placeId": "dong-tam-thanh", "lat": 21.8555666, "lng": 106.7467985, "source": "OpenStreetMap", "sourceUrl": "https://www.openstreetmap.org/node/5602133184" },
+    { "placeId": "nang-to-thi", "lat": 21.8564627, "lng": 106.7484373, "source": "OpenStreetMap", "sourceUrl": "https://www.openstreetmap.org/node/6757122873" },
+    { "placeId": "thanh-nha-mac", "lat": 21.8576962, "lng": 106.749024, "source": "OpenStreetMap, vị trí bảng thông tin di tích", "sourceUrl": "https://www.openstreetmap.org/node/6757123011" },
+    { "placeId": "nui-mau-son", "lat": 21.8388911, "lng": 106.9566834, "source": "OpenStreetMap, điểm giữa dãy núi", "sourceUrl": "https://www.openstreetmap.org/way/1184605189" }
+  ]
+}

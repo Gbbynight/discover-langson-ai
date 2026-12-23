@@ -1,13 +1,21 @@
-import { PLACES } from "@/lib/places";
+import { Suspense } from "react";
 import { PlaceBrowser } from "@/components/PlaceBrowser";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { getSection } from "@/data/sections";
+import { PLACES } from "@/lib/places";
 
-export const metadata = { title: "Khám phá – Discover Lang Son AI" };
+const section = getSection("kham-pha");
+export const metadata = { title: section.label, description: section.intro };
 
 export default function ExplorePage() {
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold text-nui-dam">Khám phá Lạng Sơn</h1>
-      <PlaceBrowser places={PLACES} />
-    </div>
+    <>
+      <PageHeader title={section.label} intro={section.intro} section={section} />
+      <div className="khung py-12 md:py-16">
+        <Suspense>
+          <PlaceBrowser places={PLACES} />
+        </Suspense>
+      </div>
+    </>
   );
 }
