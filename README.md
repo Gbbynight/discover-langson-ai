@@ -1,6 +1,8 @@
-# Discover Lang Son AI – Khám phá Xứ Lạng
+# DISCOVER LẠNG SƠN AI
 
-Trợ lý AI giới thiệu danh thắng, di tích, lễ hội và ẩm thực Lạng Sơn.
+*Số hóa di sản – Lan tỏa bản sắc – Kết nối tương lai*
+
+Bảo tàng số mở về văn hóa, lịch sử, thiên nhiên, ẩm thực và di sản Lạng Sơn, có trợ lý AI trả lời dựa trên tư liệu của bảo tàng.
 Sản phẩm dự thi **Zenius National Championship 2026–2027, Bảng A – AI Innovation**.
 
 ## AI nằm ở đâu trong sản phẩm
@@ -32,7 +34,7 @@ GitHub Actions tự chạy các lệnh này mỗi khi đẩy code lên.
 
 ## Đưa lên mạng (Vercel)
 1. Vào vercel.com, chọn **Add New → Project**, rồi chọn repository `discover-langson-ai`.
-2. Ở mục **Environment Variables**, thêm `GEMINI_API_KEY` (và `AI_MODEL` nếu cần).
+2. Ở mục **Environment Variables**, thêm `GEMINI_API_KEY`. Có thể thêm `AI_MODEL` để đổi mô hình (mặc định `gemini-3.5-flash-lite`) và `NEXT_PUBLIC_CONTACT_EMAIL` là hộp thư chung nhận đóng góp (địa chỉ này hiện công khai).
 3. Bấm **Deploy**.
 
 ## Bảo mật và an toàn
@@ -40,6 +42,15 @@ GitHub Actions tự chạy các lệnh này mỗi khi đẩy code lên.
 - Không có tài khoản, không lưu câu hỏi, không thu thập thông tin cá nhân.
 - Mỗi địa chỉ IP được hỏi tối đa 10 câu/phút, để không dùng hết hạn mức miễn phí.
 - API chỉ nhận yêu cầu gửi từ chính trang web.
+
+## Thêm nội dung
+| Muốn thêm | Sửa file | Ghi chú |
+|---|---|---|
+| Món ăn, địa điểm, lễ hội… | `src/data/places.json` | Ghi `sources` rồi mới đổi `verified` thành `true` |
+| Chủ đề, menu con | `src/data/sections.ts` | Menu và trang tự cập nhật |
+| Ảnh | `public/images`, `src/data/images.json` | Đọc quy tắc trong `docs/QUAN-LY-HINH-ANH.md` |
+| Vị trí trên bản đồ | `src/data/locations.json` | Phải có nguồn tọa độ |
+| Mục nổi bật ở trang chủ | `src/data/home.ts` | |
 
 ## Việc của nhóm
 - [ ] Kiểm chứng từng mục trong `src/data/places.json`, ghi nguồn vào `sources`, đổi `verified` thành `true`.
@@ -54,7 +65,14 @@ src/lib/search.ts         Tìm dữ liệu liên quan
 src/lib/prompt.ts         Lời dặn cho AI
 src/lib/chat.ts           Xử lý câu hỏi, gọi AI
 src/lib/rate-limit.ts     Giới hạn số câu hỏi
+src/lib/quiz.ts           Tạo câu đố từ dữ liệu
+src/data/sections.ts      Các khu, chủ đề và menu
+src/components/layout     Menu, chân trang
+src/components/home       Từng phần của trang chủ
+src/components/shared     Thẻ, ảnh, đầu trang dùng chung
+src/components/map        Bản đồ (Leaflet, OpenStreetMap)
+src/components/learn      Trò chơi, thẻ ghi nhớ
 src/app/api/chat/route.ts Cổng API của trợ lý
-src/app/...               Các trang: Trang chủ, Khám phá, Trợ lý
+src/app/...               Các trang của bảo tàng
 tests/                    Kiểm thử tự động
 ```

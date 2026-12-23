@@ -32,7 +32,7 @@ export function PageHeader({ title, intro, section }: { title: string; intro?: s
             </ul>
           </nav>
         )}
-        <PhotoCredit image={image} className="mt-2 text-kem/80" />
+        {image && <div className="mt-2 text-xs">{image.alt}<PhotoCredit image={image} className="text-kem/85" /></div>}
       </div>
     </header>
   );

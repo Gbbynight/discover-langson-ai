@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "anh:danh-sach": "node scripts/danh-sach-anh.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section className="tren-nen-xanh relative flex min-h-[calc(100svh-4.75rem)] items-end overflow-hidden bg-rung-dam text-kem xl:min-h-[calc(100svh-7.75rem)]">
       <MuseumPhoto image={image} sizes="100vw" priority className="hero-anh" />
-      <div className="absolute inset-0 bg-linear-to-t from-rung-dam via-rung-dam/45 to-rung-dam/5" />
+      <div className="absolute inset-0 bg-linear-to-t from-rung-dam via-rung-dam/65 via-45% to-transparent to-90%" />
       <div className="khung relative pb-8 pt-40 md:pb-12">
         <h1 className="text-[clamp(2.5rem,1.35rem+5.6vw,6.25rem)] font-semibold !leading-[1.08]">Chạm vào <br />vẻ đẹp Xứ Lạng</h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed">Bảo tàng số mở về văn hóa, lịch sử, thiên nhiên, ẩm thực và di sản tỉnh Lạng Sơn.</p>

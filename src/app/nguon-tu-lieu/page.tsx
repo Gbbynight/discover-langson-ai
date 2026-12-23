@@ -30,11 +30,11 @@ export default function SourcesPage() {
           <h2 id="anh-td" className="tieu-de text-rung">Hình ảnh</h2>
           {IMAGES.length ? (
             <>
-              <p className="mb-5 mt-2 text-lg">Ảnh được thu nhỏ và cắt theo khung hiển thị, giữ nguyên giấy phép của tác giả.</p>
+              <p className="mb-5 mt-2 text-lg">{IMAGES.length} ảnh, lưu trên máy chủ của trang. Ảnh hiển thị được cắt theo khung và giữ nguyên giấy phép của tác giả.</p>
               <ul className="border-t border-muc/25">
                 {IMAGES.map((i) => (
                   <li key={i.id} className="grid gap-1 border-b border-muc/25 py-4 md:grid-cols-[1fr_16rem_12rem] md:gap-6">
-                    <span>{i.alt}{i.note && <span className="block text-sm">{i.note}</span>}</span>
+                    <span>{i.alt}<span className="block text-sm">{i.note && `${i.note} `}Chụp: {i.takenAt}. Tải về: {i.downloadedAt}. {i.changes}.</span></span>
                     <a href={i.sourceUrl} target="_blank" rel="noopener noreferrer" className="lien-ket break-words">{i.author}</a>
                     <a href={i.licenseUrl} target="_blank" rel="noopener noreferrer" className="lien-ket">{i.license}</a>
                   </li>

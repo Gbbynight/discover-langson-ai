@@ -13,6 +13,12 @@ export type MuseumImage = {
   license: string;
   licenseUrl: string;
   sourceUrl: string;
+  /** Địa chỉ file gốc, thời điểm chụp, ngày tải, phần đã chỉnh sửa và mã SHA-256 để đối chiếu */
+  originalUrl: string;
+  takenAt: string;
+  downloadedAt: string;
+  changes: string;
+  sha256: string;
   /** Lưu ý cho người xem, ví dụ ảnh minh họa không chụp tại Lạng Sơn */
   note?: string;
 };

@@ -1,4 +1,5 @@
-import { existsSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { HOME } from "@/data/home";
 import { SECTIONS, topicHref } from "@/data/sections";
@@ -32,6 +33,9 @@ describe("hình ảnh", () => {
       expect(i.alt && i.author && i.license, i.id).toBeTruthy();
       expect(i.licenseUrl, i.id).toMatch(/^https:\/\//);
       expect(i.sourceUrl, i.id).toMatch(/^https:\/\//);
+      expect(i.downloadedAt, i.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(i.license, i.id).toMatch(/^(CC BY(-SA)? \d\.\d|CC0|Phạm vi công cộng|Nhóm tự chụp)$/);
+      expect(createHash("sha256").update(readFileSync(`public/images/${i.file}`)).digest("hex"), i.file).toBe(i.sha256);
       if (i.placeId) expect(getPlace(i.placeId), i.id).toBeDefined();
     }
   });
