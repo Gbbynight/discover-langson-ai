@@ -1,9 +1,12 @@
 import data from "@/data/locations.json";
-import { CATEGORY_LABEL, PLACES } from "./places";
+import { CATEGORY_LABEL, PLACES, PUBLISHED_RECORDS } from "./places";
 
 export type PlaceLocation = { placeId: string; lat: number; lng: number; source: string; sourceUrl: string };
 
-export const LOCATIONS: PlaceLocation[] = data.locations;
+const approved: PlaceLocation[] = PUBLISHED_RECORDS.flatMap((r) => (r.location ? [{ placeId: r.id, ...r.location }] : []));
+
+/** Tọa độ trong mục đã duyệt được ưu tiên hơn tọa độ khai báo sẵn. */
+export const LOCATIONS: PlaceLocation[] = [...data.locations.filter((l) => !approved.some((a) => a.placeId === l.placeId)), ...approved];
 
 /** Khung bản đồ quanh tỉnh Lạng Sơn: [tây nam, đông bắc]. Chỉ để giới hạn vùng nhìn, không phải địa giới. */
 export const MAP_BOUNDS: [[number, number], [number, number]] = [[21.2, 105.9], [22.6, 107.5]];

@@ -1,17 +1,24 @@
 import { NextResponse } from "next/server";
+import { FALLBACK_MODELS, readAiConfig } from "@/lib/ai-config";
 import { handleChat } from "@/lib/chat";
 import { allow } from "@/lib/rate-limit";
 
-// Mô hình Gemini 2.5 không còn mở cho khóa mới (báo lỗi 404), nên dùng bản 3.5 Flash-Lite.
-const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-
 export const runtime = "nodejs";
+
+/** Trình duyệt gửi Origin "null" hoặc sai định dạng thì coi như không cùng trang. */
+function sameOrigin(origin: string, host: string): boolean {
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
 
 export async function POST(req: Request) {
   // Chỉ nhận yêu cầu từ chính trang web này.
   const origin = req.headers.get("origin");
   const host = req.headers.get("host");
-  if (origin && host && new URL(origin).host !== host) {
+  if (origin && host && !sameOrigin(origin, host)) {
     return NextResponse.json({ code: "FORBIDDEN", message: "Yêu cầu không hợp lệ." }, { status: 403 });
   }
 
@@ -27,13 +34,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ code: "INVALID_INPUT", message: "Dữ liệu không hợp lệ." }, { status: 400 });
   }
 
-  const result = await handleChat(body, {
-    apiKey: process.env.GEMINI_API_KEY,
-    model: process.env.AI_MODEL || DEFAULT_MODEL,
-    fetchFn: fetch,
-  });
+  const { apiKey, model } = readAiConfig(process.env);
+  const result = await handleChat(body, { apiKey, model, fallbackModels: FALLBACK_MODELS, fetchFn: fetch });
   if (!result.ok) {
+    // Nhật ký chỉ có mã lỗi và tên mô hình, không có khóa và không có câu hỏi.
+    if (result.status >= 500) console.error("[tro-ly]", result.code, result.detail ?? "");
     return NextResponse.json({ code: result.code, message: result.message }, { status: result.status });
   }
-  return NextResponse.json({ answer: result.answer, sources: result.sources });
+  const { answer, sources, related, unsupportedNumbers, model: usedModel } = result;
+  return NextResponse.json({ answer, sources, related, unsupportedNumbers, model: usedModel });
 }

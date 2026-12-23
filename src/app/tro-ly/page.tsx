@@ -9,7 +9,7 @@ export const metadata = { title: section.label, description: section.intro };
 const STEPS = [
   { title: "Tìm tư liệu", text: "Hệ thống tìm trong dữ liệu của bảo tàng tối đa ba mục liên quan đến câu hỏi." },
   { title: "Dặn AI", text: "AI chỉ được dùng các mục vừa tìm thấy, không thêm năm tháng, số liệu hay tên người." },
-  { title: "Trả lời kèm nguồn", text: "Câu trả lời ghi rõ đã dùng mục nào và mục nào chưa được kiểm chứng." },
+  { title: "Trả lời kèm nguồn", text: "AI đánh số mục đã dẫn. Hệ thống bỏ mã nguồn không có thật và cảnh báo con số không thấy trong tư liệu." },
 ];
 
 export default function AssistantPage() {

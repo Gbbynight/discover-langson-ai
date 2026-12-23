@@ -7,7 +7,7 @@ import { Waiting } from "./Waiting";
 export function TopicSections({ section }: { section: Section }) {
   return (
     <div className="khung flex flex-col gap-16 py-14 md:py-20">
-      {section.topics.map((topic) => {
+      {section.topics.filter((t) => !t.href).map((topic) => {
         const items = PLACES.filter((p) => topic.categories?.includes(p.category));
         return (
           <section key={topic.id} id={topic.id} aria-labelledby={`${topic.id}-td`}>

@@ -46,7 +46,8 @@ export const SECTIONS: Section[] = [
     topics: [
       { id: "mon-an", label: "Món ăn", intro: "Những món quen thuộc trên mâm cơm và mâm cỗ.", categories: ["am-thuc"] },
       { id: "san-vat", label: "Sản vật", intro: "Nông sản và gia vị của vùng.", categories: ["dac-san"] },
-      { id: "cach-lam", label: "Cách làm và người làm nghề", intro: "Công thức, câu chuyện của người nấu và người trồng." },
+      { id: "cach-lam", label: "Cách làm và người làm nghề", intro: "Công thức, câu chuyện của người nấu và người trồng.", categories: ["cach-lam"] },
+      { id: "ocop", label: "OCOP và Đặc sản Xứ Lạng", intro: "Sản phẩm theo số sao, địa phương, ngành hàng và chủ thể sản xuất.", href: "/ocop" },
     ],
   },
   {
@@ -60,8 +61,9 @@ export const SECTIONS: Section[] = [
       { id: "khong-gian", label: "Không gian văn hóa", intro: "Nơi gặp gỡ, mua bán và sinh hoạt cộng đồng.", categories: ["van-hoa"] },
       { id: "di-tich", label: "Di tích", intro: "Công trình và địa điểm lịch sử.", categories: ["di-tich"] },
       { id: "chuyen-ke", label: "Truyền thuyết", intro: "Chuyện kể dân gian.", categories: ["truyen-thuyet"] },
-      { id: "dan-ca", label: "Dân ca, dân vũ", intro: "Làn điệu, nhạc cụ và điệu múa của các dân tộc." },
-      { id: "trang-phuc", label: "Trang phục và nghề truyền thống", intro: "Vải, hoa văn, dụng cụ và kỹ thuật làm nghề." },
+      { id: "dan-ca", label: "Dân ca, dân vũ", intro: "Làn điệu, nhạc cụ và điệu múa của các dân tộc.", categories: ["dan-ca"] },
+      { id: "trang-phuc", label: "Trang phục và nghề truyền thống", intro: "Vải, hoa văn, dụng cụ và kỹ thuật làm nghề.", categories: ["nghe-truyen-thong"] },
+      { id: "nhan-vat", label: "Nhân vật", intro: "Những người gắn với lịch sử và văn hóa xứ Lạng.", categories: ["nhan-vat"] },
     ],
   },
   {

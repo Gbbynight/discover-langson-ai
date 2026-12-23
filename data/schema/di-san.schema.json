@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "di-san.schema.json",
+  "title": "Mục di sản Lạng Sơn",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "status",
+    "preparedBy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 80,
+      "description": "Mã mục: chữ thường không dấu, nối bằng gạch ngang. Không đổi sau khi đã dùng."
+    },
+    "name": {
+      "type": "string",
+      "description": "Tên mục",
+      "minLength": 2,
+      "maxLength": 150
+    },
+    "category": {
+      "enum": [
+        "danh-thang",
+        "di-tich",
+        "truyen-thuyet",
+        "le-hoi",
+        "van-hoa",
+        "am-thuc",
+        "dac-san",
+        "cach-lam",
+        "dan-ca",
+        "nghe-truyen-thong",
+        "nhan-vat"
+      ],
+      "description": "Loại mục, quyết định mục nằm ở khu nào của bảo tàng"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "uniqueItems": true,
+      "maxItems": 30,
+      "description": "Tên gọi khác, giúp tìm kiếm và trợ lý AI nhận ra mục"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "uniqueItems": true,
+      "maxItems": 30,
+      "description": "Từ khóa"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Tóm tắt một đến hai câu",
+      "minLength": 20,
+      "maxLength": 300
+    },
+    "details": {
+      "type": "string",
+      "description": "Nội dung chính. Mỗi năm tháng, con số, tên người phải có trong nguồn.",
+      "minLength": 40,
+      "maxLength": 5000
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lng",
+        "source",
+        "sourceUrl"
+      ],
+      "description": "Vị trí trên bản đồ. Bỏ trống nếu chưa có nguồn.",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": 21.2,
+          "maximum": 22.6,
+          "description": "Vĩ độ"
+        },
+        "lng": {
+          "type": "number",
+          "minimum": 105.9,
+          "maximum": 107.5,
+          "description": "Kinh độ"
+        },
+        "source": {
+          "type": "string",
+          "description": "Nguồn tọa độ",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Đường dẫn nguồn tọa độ",
+          "format": "uri",
+          "pattern": "^https?://"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 30,
+      "description": "Nguồn tư liệu"
+    },
+    "status": {
+      "enum": [
+        "nhap",
+        "chua-kiem-chung",
+        "da-kiem-chung",
+        "da-duyet"
+      ],
+      "description": "nhap: lưu nháp. chua-kiem-chung: đủ nội dung, chờ đối chiếu. da-kiem-chung: đã đối chiếu nguồn. da-duyet: được phép xuất bản. File nhập chỉ được dùng hai trạng thái đầu."
+    },
+    "preparedBy": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Người hoặc công cụ biên soạn",
+        "minLength": 2,
+        "maxLength": 150
+      },
+      "minItems": 1,
+      "description": "Ai biên soạn, gồm cả công cụ AI. Ví dụ: [\"Nhóm dự án\", \"ChatGPT hỗ trợ\"]"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Ghi chú nội bộ, chỗ còn nghi vấn. Không hiện trên trang.",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Do công cụ chuyển trạng thái ghi. Không tự điền khi nhập.",
+      "properties": {
+        "verifiedBy": {
+          "type": "string",
+          "description": "Người kiểm chứng",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "verifiedAt": {
+          "type": "string",
+          "description": "Ngày kiểm chứng",
+          "format": "date"
+        },
+        "approvedBy": {
+          "type": "string",
+          "description": "Người duyệt xuất bản",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "approvedAt": {
+          "type": "string",
+          "description": "Ngày duyệt",
+          "format": "date"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at",
+              "from",
+              "to",
+              "by"
+            ],
+            "properties": {
+              "at": {
+                "type": "string",
+                "description": "Ngày",
+                "format": "date"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "nhap"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "else": {
+        "required": [
+          "summary",
+          "details",
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "da-kiem-chung",
+              "da-duyet"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "review"
+        ],
+        "properties": {
+          "review": {
+            "required": [
+              "verifiedBy",
+              "verifiedAt"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "da-duyet"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "required": [
+              "verifiedBy",
+              "verifiedAt",
+              "approvedBy",
+              "approvedAt"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "Một nguồn tư liệu. Phải có url, hoặc có publisher và year, để người khác tra lại được.",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "co-quan-nha-nuoc",
+            "sach",
+            "luan-van",
+            "tap-chi-khoa-hoc",
+            "bao-chi",
+            "bao-tang-luu-tru",
+            "thuc-dia",
+            "khac"
+          ],
+          "description": "Loại nguồn"
+        },
+        "title": {
+          "type": "string",
+          "description": "Tên tài liệu hoặc bài viết",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "author": {
+          "type": "string",
+          "description": "Tác giả",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Nhà xuất bản, cơ quan hoặc tên báo",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2100,
+          "description": "Năm xuất bản"
+        },
+        "page": {
+          "type": "string",
+          "description": "Số trang",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "url": {
+          "type": "string",
+          "description": "Đường dẫn",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "accessedAt": {
+          "type": "string",
+          "description": "Ngày xem, dạng YYYY-MM-DD",
+          "format": "date"
+        },
+        "supports": {
+          "type": "string",
+          "description": "Nguồn này chứng minh thông tin nào trong mục",
+          "minLength": 3,
+          "maxLength": 500
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "publisher",
+            "year"
+          ]
+        }
+      ]
+    }
+  }
+}

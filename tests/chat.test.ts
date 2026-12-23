@@ -23,9 +23,9 @@ describe("handleChat", () => {
   });
 
   it("gửi dữ liệu liên quan cho AI, khóa nằm ở header, trả về kèm nguồn", async () => {
-    const f = okFetch("Ải Chi Lăng là…");
+    const f = okFetch("Ải Chi Lăng là… [ai-chi-lang]");
     const r = await handleChat({ message: "Ải Chi Lăng nổi tiếng vì sao?" }, { apiKey: "SECRET", model: "gemini-test", fetchFn: f });
-    expect(r).toMatchObject({ ok: true, answer: "Ải Chi Lăng là…" });
+    expect(r).toMatchObject({ ok: true, answer: "Ải Chi Lăng là… [1]" });
     if (r.ok) expect(r.sources[0]?.id).toBe("ai-chi-lang");
     const [url, init] = (f as unknown as { mock: { calls: [string, RequestInit][] } }).mock.calls[0];
     expect(url).toContain("gemini-test");

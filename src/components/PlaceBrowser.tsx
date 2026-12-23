@@ -14,6 +14,8 @@ export function PlaceBrowser({ places }: { places: Place[] }) {
   const cat = param in CATEGORY_LABEL ? param : "";
   const setCat = (value: string) => router.replace(value ? `${pathname}?loai=${value}` : pathname, { scroll: false });
 
+  const categories = Object.entries(CATEGORY_LABEL).filter(([k]) => k === cat || places.some((p) => p.category === k));
+
   const shown = useMemo(() => {
     const nq = normalize(q);
     return places.filter(
@@ -32,7 +34,7 @@ export function PlaceBrowser({ places }: { places: Place[] }) {
           <label className="mb-1 block font-semibold" htmlFor="loai">Loại</label>
           <select id="loai" value={cat} onChange={(e) => setCat(e.target.value)} className="o-nhap">
             <option value="">Tất cả</option>
-            {Object.entries(CATEGORY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            {categories.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </div>
       </div>

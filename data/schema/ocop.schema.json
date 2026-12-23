@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ocop.schema.json",
+  "title": "Sản phẩm OCOP Lạng Sơn",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "status",
+    "preparedBy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 80,
+      "description": "Mã mục: chữ thường không dấu, nối bằng gạch ngang. Không đổi sau khi đã dùng."
+    },
+    "name": {
+      "type": "string",
+      "description": "Tên sản phẩm đúng theo quyết định công nhận",
+      "minLength": 2,
+      "maxLength": 200
+    },
+    "stars": {
+      "enum": [
+        3,
+        4,
+        5
+      ],
+      "description": "Số sao. Theo Quyết định 26/2026/QĐ-TTg, chỉ hạng 3 sao trở lên được công nhận."
+    },
+    "sector": {
+      "enum": [
+        "thuc-pham",
+        "do-uong",
+        "duoc-lieu",
+        "thu-cong-my-nghe",
+        "sinh-vat-canh",
+        "du-lich"
+      ],
+      "description": "Ngành hàng, theo sáu nhóm của Quyết định 26/2026/QĐ-TTg"
+    },
+    "locality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commune"
+      ],
+      "description": "Địa phương",
+      "properties": {
+        "commune": {
+          "type": "string",
+          "description": "Tên xã hoặc phường hiện nay",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "formerDistrict": {
+          "type": "string",
+          "description": "Huyện, thành phố trước sắp xếp, nếu cần đối chiếu",
+          "minLength": 3,
+          "maxLength": 100
+        }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type"
+      ],
+      "description": "Chủ thể sản xuất. Không ghi số điện thoại hoặc địa chỉ nhà riêng.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Tên chủ thể",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "type": {
+          "enum": [
+            "hop-tac-xa",
+            "to-hop-tac",
+            "doanh-nghiep",
+            "trang-trai",
+            "ho-kinh-doanh",
+            "to-chuc-du-lich"
+          ],
+          "description": "Loại chủ thể"
+        },
+        "website": {
+          "type": "string",
+          "description": "Trang web chính thức",
+          "format": "uri",
+          "pattern": "^https?://"
+        }
+      }
+    },
+    "certificate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "issuedBy",
+        "issuedAt",
+        "expiresAt"
+      ],
+      "description": "Quyết định công nhận",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "description": "Số quyết định",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "issuedBy": {
+          "type": "string",
+          "description": "Cơ quan ban hành",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "issuedAt": {
+          "type": "string",
+          "description": "Ngày ban hành",
+          "format": "date"
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Ngày hết hạn giấy chứng nhận",
+          "format": "date"
+        }
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "uniqueItems": true,
+      "maxItems": 30,
+      "description": "Tên gọi khác"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "uniqueItems": true,
+      "maxItems": 30,
+      "description": "Từ khóa"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Tóm tắt một đến hai câu",
+      "minLength": 20,
+      "maxLength": 300
+    },
+    "details": {
+      "type": "string",
+      "description": "Mô tả sản phẩm, chỉ ghi điều có trong nguồn, không quảng cáo",
+      "minLength": 40,
+      "maxLength": 3000
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 30,
+      "description": "Nguồn tư liệu"
+    },
+    "status": {
+      "enum": [
+        "nhap",
+        "chua-kiem-chung",
+        "da-kiem-chung",
+        "da-duyet"
+      ],
+      "description": "nhap: lưu nháp. chua-kiem-chung: đủ nội dung, chờ đối chiếu. da-kiem-chung: đã đối chiếu nguồn. da-duyet: được phép xuất bản. File nhập chỉ được dùng hai trạng thái đầu."
+    },
+    "preparedBy": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Người hoặc công cụ biên soạn",
+        "minLength": 2,
+        "maxLength": 150
+      },
+      "minItems": 1,
+      "description": "Ai biên soạn, gồm cả công cụ AI. Ví dụ: [\"Nhóm dự án\", \"ChatGPT hỗ trợ\"]"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Ghi chú nội bộ, chỗ còn nghi vấn. Không hiện trên trang.",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Do công cụ chuyển trạng thái ghi. Không tự điền khi nhập.",
+      "properties": {
+        "verifiedBy": {
+          "type": "string",
+          "description": "Người kiểm chứng",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "verifiedAt": {
+          "type": "string",
+          "description": "Ngày kiểm chứng",
+          "format": "date"
+        },
+        "approvedBy": {
+          "type": "string",
+          "description": "Người duyệt xuất bản",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "approvedAt": {
+          "type": "string",
+          "description": "Ngày duyệt",
+          "format": "date"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at",
+              "from",
+              "to",
+              "by"
+            ],
+            "properties": {
+              "at": {
+                "type": "string",
+                "description": "Ngày",
+                "format": "date"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "nhap"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "else": {
+        "required": [
+          "stars",
+          "sector",
+          "locality",
+          "producer",
+          "certificate",
+          "summary",
+          "details",
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "da-kiem-chung",
+              "da-duyet"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "review"
+        ],
+        "properties": {
+          "review": {
+            "required": [
+              "verifiedBy",
+              "verifiedAt"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "da-duyet"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "required": [
+              "verifiedBy",
+              "verifiedAt",
+              "approvedBy",
+              "approvedAt"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "Một nguồn tư liệu. Phải có url, hoặc có publisher và year, để người khác tra lại được.",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "co-quan-nha-nuoc",
+            "sach",
+            "luan-van",
+            "tap-chi-khoa-hoc",
+            "bao-chi",
+            "bao-tang-luu-tru",
+            "thuc-dia",
+            "khac"
+          ],
+          "description": "Loại nguồn"
+        },
+        "title": {
+          "type": "string",
+          "description": "Tên tài liệu hoặc bài viết",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "author": {
+          "type": "string",
+          "description": "Tác giả",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Nhà xuất bản, cơ quan hoặc tên báo",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2100,
+          "description": "Năm xuất bản"
+        },
+        "page": {
+          "type": "string",
+          "description": "Số trang",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "url": {
+          "type": "string",
+          "description": "Đường dẫn",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "accessedAt": {
+          "type": "string",
+          "description": "Ngày xem, dạng YYYY-MM-DD",
+          "format": "date"
+        },
+        "supports": {
+          "type": "string",
+          "description": "Nguồn này chứng minh thông tin nào trong mục",
+          "minLength": 3,
+          "maxLength": 500
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "publisher",
+            "year"
+          ]
+        }
+      ]
+    }
+  }
+}
